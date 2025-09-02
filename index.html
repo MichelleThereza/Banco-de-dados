@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Entre Pessoas e Códigos</h1>
+  </header>
+  <nav class="navbar">
+    <a href="#home">Home</a>
+    <a href="#sobre">Sobre Mim</a>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#contato">Contato</a>
+  </nav>
+<div class="container">
+  <main>
+  <!-- HOME -->
+  <section id="home">
+    <img src="img/fotoprofile.jpeg" alt="Foto Michelle Simões">
+    <h2>Michelle Simões Mendes</h2>
+    <p>Assistente de Processos Administrativos na IBM | Estudante de Análise e Desenvolvimento de Sistemas | Apaixonada por Tecnologia</p>
+  </section>
+
+    <!-- SOBRE MIM -->
+  <section id="sobre" class="hidden">
+    <h3>Sobre Mim</h3>
+    <p>De início, minha carreira começou na saúde e no atendimento ao público, onde aprendi que ouvir é tão importante quanto agir, e que empatia e clareza são ferramentas poderosas para transformar experiências. Ao longo do tempo, percebi que meu propósito ia além do cuidado imediato: queria criar soluções, entender processos e conectar pessoas a resultados reais.<br></br>
+    Essa busca me levou à área de tecnologia, um universo que combina lógica, criatividade e impacto. Hoje, atuo na ouvidoria de um projeto da IBM, aplicando minha experiência em comunicação e organização para resolver desafios complexos. Paralelamente, curso Análise e Desenvolvimento de Sistemas, desenvolvendo projetos em programação, banco de dados e inteligência artificial, com o objetivo de unir minha sensibilidade humana ao poder transformador da tecnologia.<br></br>
+    Minha trajetória é marcada por transformação: de ouvir histórias e necessidades das pessoas, a construir soluções que podem mudar a forma como o mundo se conecta. Cada passo reflete aprendizado, coragem para se reinventar e a certeza de que inovação nasce da empatia e da curiosidade incessante.</p>
+  </section>
+  <!-- PORTFÓLIO -->
+  <section id="portfolio" class="hidden">
+    <h3>Portfólio</h3>
+    <div class="cards">
+      <div class="card">
+        <h4>Projetos em Python</h4>
+        <p>Códigos simples de cadastro e lógica (controle de IDs, calculadora, listas).</p>
+        <a href="https://gist.github.com/MichelleThereza" target="_blank">Acesse meu GitHub</a>
+      </div>
+      <div class="card">
+        <h4>Site Pessoal</h4>
+        <p>Site responsivo em HTML e CSS, publicado no GitHub Pages.</p>
+        <a href="https://michellethereza.github.io/Trabalho_FDS/" target="_blank">Acesse meu site</a>
+      </div>
+      <div class="card">
+        <h4>Banco de Dados Relacional</h4>
+        <p>Modelo de entidades, relacionamentos e consultas SQL básicas.</p>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- CONTATO -->
+  <section id="contato" class="hidden">
+    <h2>Contatos:</h2>
+    <form class="form-contato">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" placeholder="Digite seu nome...">
+
+      <label for="telefone">Telefone:</label>
+      <input type="tel" id="telefone" placeholder="(**) *****-****">
+
+      <label for="email">E-mail:</label>
+      <input type="email" id="email" placeholder="Digite seu e-mail...">
+
+      <label for="mensagem">Mensagem:</label>
+      <textarea id="mensagem" placeholder="Digite uma mensagem..."></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+  </main>
+  <!-- ASIDE -->
+ <aside>
+  <h3>Detalhes</h3>
+  <p>Atualmente sou estudante de Análise e Desenvolvimento de Sistemas, sempre buscando aprender novas tecnologias.</p>
+  <p>Tenho grande interesse em Inteligência Artificial e como ela pode transformar o nosso dia a dia.</p>
+  <p>Sou poliglota e adoro me comunicar em diferentes idiomas: Português, Inglês, Espanhol e Japonês.</p>
+  <p>Minha experiência em atendimento ao público e elaboração de relatórios me proporcionou organização, empatia e atenção aos detalhes.</p>
+</aside>
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Michelle Simões Mendes</p>
+  </footer>
+</div>
+  <script>
+    // Seleciona apenas os links dentro dos cards
+const cardLinks = document.querySelectorAll('.card a');
+
+// Resetar cor dos links dos cards ao carregar a página
+window.addEventListener('load', () => {
+  cardLinks.forEach(link => {
+    link.style.color = 'white'; // cor inicial
+  });
+});
+
+// Adiciona comportamento aos links dos cards
+cardLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    // Muda para vermelho ao clicar
+    link.style.color = 'red';
+
+    // Após 300ms, muda para roxo
+    setTimeout(() => {
+      link.style.color = 'purple';
+    }, 300);
+  });
+});
+
+// Navbar fixa ao rolar
+const navbar = document.querySelector('.navbar');
+const sticky = navbar.offsetTop;
+
+window.addEventListener('scroll', () => {
+  if (window.pageYOffset > sticky) {
+    navbar.classList.add('fixed');
+  } else {
+    navbar.classList.remove('fixed');
+  }
+});
+
+// Scroll suave apenas para links da navbar
+const navLinks = document.querySelectorAll('.navbar a');
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if(target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+// Fim do código
+  </script>
+</body>
+</html>
